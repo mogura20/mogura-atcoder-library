@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/examples/dp_state_sequence.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/examples/dp_state_sequence.py
 """mogura: 前日と同じ活動を選べない、N日間の最大得点。
 
 入力形式:

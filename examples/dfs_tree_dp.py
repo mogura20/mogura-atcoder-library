@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/examples/dfs_tree_dp.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/examples/dfs_tree_dp.py
 """mogura: 隣接する2頂点を両方黒にしない、木の白黒の塗り分け数。
 
 入力形式:

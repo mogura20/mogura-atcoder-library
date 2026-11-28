@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/sweep.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/sweep.py
 """mogura: 半開区間のイベント走査と区間スケジューリング。"""
 
 

@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/dp_patterns.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/dp_patterns.py
 """mogura: 問題の設定を差し替えて使うDP。状態設計はdocs/dp_dfs.mdを参照。"""
 
 

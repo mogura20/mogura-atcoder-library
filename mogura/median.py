@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/median.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/median.py
 """mogura: 2つのヒープによる追加型の中央値と絶対偏差和。"""
 
 from heapq import heappush as _mogura_median_push, heappop as _mogura_median_pop

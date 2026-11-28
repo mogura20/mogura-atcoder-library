@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/prefix_count.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/prefix_count.py
 """mogura: 累積和を使う非空連続区間の数え上げ。負数にも対応。"""
 
 from bisect import bisect_left as _mogura_count_bisect_left

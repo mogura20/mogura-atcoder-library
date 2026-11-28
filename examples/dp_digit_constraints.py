@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/examples/dp_digit_constraints.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/examples/dp_digit_constraints.py
 """mogura: 禁止数字を含まず、桁和がKの倍数になる正整数の個数。
 
 入力形式:

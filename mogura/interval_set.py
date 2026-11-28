@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/interval_set.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/interval_set.py
 """mogura: 整数座標の半開区間を、重なりと隣接を併合して管理する。"""
 
 from mogura.ordered_multiset import MoguraSortedMultiset

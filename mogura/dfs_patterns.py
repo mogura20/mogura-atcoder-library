@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/dfs_patterns.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/dfs_patterns.py
 """mogura: 再帰制限に依存しないDFSイベントと部分木の区間化。"""
 
 

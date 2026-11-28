@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/ordered_multiset.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/ordered_multiset.py
 """mogura: 外部パッケージなしの平方分割による順序付き多重集合。"""
 
 from bisect import bisect_left as _mogura_set_left, bisect_right as _mogura_set_right

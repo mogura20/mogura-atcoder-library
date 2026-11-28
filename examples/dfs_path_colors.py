@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/examples/dfs_path_colors.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/examples/dfs_path_colors.py
 """mogura: 根1から各頂点までの経路にある色の種類数。
 
 入力形式:

@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/graph_patterns.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0a477d7ff0e799854132795e589455325a9f35f0/mogura/graph_patterns.py
 """mogura: グリッドBFSと二部グラフ判定・奇閉路復元。"""
 
 from collections import deque as _mogura_pattern_deque

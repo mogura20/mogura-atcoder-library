@@ -35,9 +35,9 @@ assert uf.size(0) == 2
 
 ## ライブラリ一覧
 
-全61 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
+全81 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
 
-[使用例・設定方法](docs/usage.md) / [Python基本操作メモ](docs/python_notes.md)
+[使用例・設定方法](docs/usage.md) / [頻出処理の選び方](docs/frequent_patterns.md) / **[DP・DFSを問題設定から使う](docs/dp_dfs.md)** / [Python基本操作メモ](docs/python_notes.md)
 
 | 分野 | API | 用途・条件 | 実装 |
 |---|---|---|---|
@@ -47,12 +47,24 @@ assert uf.size(0) == 2
 | 基本・区間処理 | `MoguraPrefixSum2D` | 2次元累積和。長方形の和 / 前処理O(HW)、問合せO(1) | [range_utils.py](mogura/range_utils.py) |
 | 基本・区間処理 | `mogura_subarrays_sum_leq` | 非負配列のしゃくとり。区間数と最長長 / O(n) | [range_utils.py](mogura/range_utils.py) |
 | 基本・区間処理 | `mogura_true_runs` | 要素条件が真の連続区間一覧 / O(n) | [range_utils.py](mogura/range_utils.py) |
+| 基本・区間処理 | `MoguraImos` | オフライン区間加算 / add O(1)、復元O(n) | [imos.py](mogura/imos.py) |
+| 基本・区間処理 | `MoguraImos2D` | オフライン長方形加算 / add O(1)、復元O(HW) | [imos.py](mogura/imos.py) |
+| 基本・区間処理 | `mogura_subarrays_distinct_leq` | K種類以下の区間数・最長長 / O(n) | [window.py](mogura/window.py) |
+| 基本・区間処理 | `mogura_subarrays_cover` | 指定した全種類を含む区間数 / O(n) | [window.py](mogura/window.py) |
+| 基本・区間処理 | `mogura_count_subarrays_sum` | 和がKの区間数。負数可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_count_subarrays_divisible` | 和がMの倍数の区間数。負数可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_count_subarrays_sum_between` | 和がL〜Rの区間数。負数可 / O(n log n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_distinct_cover_segments` | 同じラベルの重複を除いた被覆種類数のイベント走査 | [sweep.py](mogura/sweep.py) |
+| 基本・区間処理 | `mogura_interval_schedule` | 重ならない半開区間を最大個数選択 / O(n log n) | [sweep.py](mogura/sweep.py) |
 | データ構造 | `MoguraDSU` | Union-Find。併合成功判定unite、代表一覧roots、サイズ一覧group_sizes / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
 | データ構造 | `MoguraWeightedDSU` | 差の制約と矛盾検出。diff(a,b)=p[b]-p[a] | [weighted_dsu.py](mogura/weighted_dsu.py) |
 | データ構造 | `MoguraFenwickTree` | 点加算・区間和・累積和境界 / O(log n) | [fenwick.py](mogura/fenwick.py) |
 | データ構造 | `MoguraSegTree` | 点代入・点加算。modeでRMQ/RSQ/GCDを選ぶ / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
 | データ構造 | `MoguraRangeSegTree` | 区間加算・区間代入。modeで和/最小値/最大値を選ぶ / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
 | データ構造 | `MoguraLazySegTree` | 任意の更新作用を指定する汎用版。基本用途はMoguraRangeSegTree | [lazy_segtree.py](mogura/lazy_segtree.py) |
+| データ構造 | `MoguraSortedMultiset` | 平方分割の順序付き多重集合。更新・順位O(√n)、前後検索O(log n) | [ordered_multiset.py](mogura/ordered_multiset.py) |
+| データ構造 | `MoguraIntervalSet` | 区間の追加・削除・分割・被覆長。平方分割版 | [interval_set.py](mogura/interval_set.py) |
+| データ構造 | `MoguraMedian` | 追加型の下側中央値と絶対偏差和。追加O(log n) | [median.py](mogura/median.py) |
 | グラフ・木 | `mogura_bfs` | 重みなし最短路。単一/複数始点 / O(V+E) | [graph.py](mogura/graph.py) |
 | グラフ・木 | `mogura_zero_one_bfs` | 0/1重み最短路。単一/複数始点 / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
 | グラフ・木 | `mogura_dijkstra` | 非負重み最短路。単一/複数始点 | [graph.py](mogura/graph.py) |
@@ -67,6 +79,14 @@ assert uf.size(0) == 2
 | グラフ・木 | `mogura_prim` | 隣接リストから最小全域森。全成分を処理 | [mst.py](mogura/mst.py) |
 | グラフ・木 | `MoguraHopcroftKarp` | 最大二部マッチング。反復DFS / O((V+E)√V) | [matching.py](mogura/matching.py) |
 | グラフ・木 | `MoguraBipartiteMatching` | 最大二部マッチング。BFS増加路法 / O(L*(L+R+E)) | [matching.py](mogura/matching.py) |
+| グラフ・木 | `mogura_grid_bfs` | 壁あり上下左右・複数始点の距離行列 / O(HW) | [graph_patterns.py](mogura/graph_patterns.py) |
+| グラフ・木 | `mogura_bipartite` | 全成分の二部判定と奇閉路復元 / O(V+E) | [graph_patterns.py](mogura/graph_patterns.py) |
+| グラフ・木 | `mogura_dfs_events` | enter/exitの反復DFS。経路情報の追加・取消 / [使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
+| グラフ・木 | `mogura_tree_euler` | 部分木を半開区間へ変換 / O(n)、[使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
+| グラフ・木 | `MoguraDoubling` | K回後の頂点と移動中の集約 / 問合せO(log K) | [doubling.py](mogura/doubling.py) |
+| 動的計画法 | `mogura_knapsack01` | 0/1ナップサックの最大価値 / O(NW)、[使い方](docs/dp_dfs.md) | [dp_patterns.py](mogura/dp_patterns.py) |
+| 動的計画法 | `mogura_sequence_dp` | 位置ごとの得点・状態間の禁止/得点で列DP / O(NK²) | [dp_patterns.py](mogura/dp_patterns.py) |
+| 動的計画法 | `mogura_digit_dp` | 上限付き整数の桁DP。状態・遷移・終端判定を指定 | [dp_patterns.py](mogura/dp_patterns.py) |
 | 動的計画法 | `mogura_lis` | LISと添字復元。狭義増加/非減少 / O(n log n) | [dp.py](mogura/dp.py) |
 | 動的計画法 | `mogura_lcs` | LCSと要素列復元 / O(nm) | [dp.py](mogura/dp.py) |
 | 動的計画法 | `mogura_hamiltonian_cost` | Hamiltonian path/TSP。始点・巡回を指定 / O(n²2^n) | [dp.py](mogura/dp.py) |
@@ -103,7 +123,7 @@ assert uf.size(0) == 2
 | 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチ。評価・遷移・重複キーを差し替え | [heuristic.py](mogura/heuristic.py) |
 | 全探索・探索テンプレート | `MoguraInteractiveIO` | flush付き対話通信とローカル模擬の切替 | [interactive.py](mogura/interactive.py) |
 
-詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全61箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
+詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全81箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
 
 ## 提出用に1ファイルへ展開
 
@@ -147,7 +167,7 @@ python3 submission.py < input.txt
 python3 -m unittest discover -s tests -v
 ```
 
-固定シードのランダム入力と境界ケースで検証します。区間処理はPythonリスト、DijkstraはWarshall–Floyd、SCCは到達可能性、LCAは親を辿る方法、文字列は愚直探索と比較します。深さ10000の鎖状グラフ・木と提出用展開後の実行も確認します。
+固定シードのランダム入力と境界ケースで検証します。区間処理はPythonリスト、DijkstraはWarshall–Floyd、SCCは到達可能性、LCAは親を辿る方法、文字列は愚直探索と比較します。深さ10000〜20000の鎖状グラフ・木と提出用展開後の実行も確認します。頻出処理は区間の全列挙・整数点の集合・選択の全探索・全塗り分け等の独立な愚直解と比較します。
 
 GitHub ActionsでもCPython 3.9 / 3.13 / PyPy 3.10 / PyPy 3.11-v7.3.20で実行します。AtCoderの過去問へ自動提出はしていません。Pythonの実行時間とメモリは問題の制約に応じて別途見積もってください。特に汎用遅延セグメント木は関数呼び出しとタプル生成が多く、専用実装より定数倍が大きくなります。
 

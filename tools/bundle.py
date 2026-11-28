@@ -14,8 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("basic", "dsu", "fenwick", "segtree", "lazy_segtree", "graph", "lca", "number_theory", "string",
            "weighted_dsu", "graph_extra", "mst", "matching", "dp", "range_utils", "math_extra",
-           "geometry", "angle_sort", "trie", "rolling_hash", "enumeration", "heuristic", "interactive")
-DEPENDENCIES = {"mst": ("dsu",)}
+           "geometry", "angle_sort", "trie", "rolling_hash", "enumeration", "heuristic", "interactive",
+           "imos", "window", "prefix_count", "ordered_multiset", "interval_set",
+           "dp_patterns", "dfs_patterns", "median", "doubling", "sweep", "graph_patterns")
+DEPENDENCIES = {"mst": ("dsu",), "prefix_count": ("fenwick",),
+                "interval_set": ("ordered_multiset",)}
 
 
 def mogura_bundle(modules, main_text="", repository="mogura20/mogura-atcoder-library", source_ref=None):
@@ -28,7 +31,7 @@ def mogura_bundle(modules, main_text="", repository="mogura20/mogura-atcoder-lib
     modules = list(dict.fromkeys(modules))
     if any(module not in MODULES for module in modules):
         raise ValueError("未対応のモジュール名です")
-    # 指定したモジュールの依存だけを先に展開。現在はmst→dsu。
+    # 指定したモジュールの依存だけを先に展開。例: mst→dsu、prefix_count→fenwick。
     ordered = []
 
     def include(module):

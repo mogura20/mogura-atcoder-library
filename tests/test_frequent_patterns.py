@@ -369,7 +369,8 @@ s = MoguraIntervalSet()
 s.add(0, 3)
 print(mogura_count_subarrays_sum_between([2, -1, 2], 1, 2), s.covered_length)
 ''')
-        result = subprocess.run([sys.executable, '-c', code], text=True, capture_output=True, timeout=15)
+        # Linuxは単一引数の長さに制限があるため、大きな展開コードは標準入力で渡す。
+        result = subprocess.run([sys.executable, '-'], input=code, text=True, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, '4 3\n')
         for module in ('prefix_count', 'interval_set'):

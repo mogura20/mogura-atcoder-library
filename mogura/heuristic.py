@@ -9,6 +9,18 @@ from time import perf_counter
 
 def mogura_anneal(initial, score, propose, copy_state, iterations=10000,
                   time_limit=None, start_temp=100.0, end_temp=0.1, seed=0):
+    # 【使うポイント】
+    # - initialは合法な初期解、proposeは交換・挿入などの小さな変更を返す。
+    # - scoreは大きいほど良い。費用最小化なら「-費用」。戻り値は探索中の最良解。
+    # - 温度は1回の変更による得点差に合わせる。序盤は悪化も許し、終盤は絞る。
+    # 【高速化の優先順】
+    # - ①scoreの全再計算を差分評価へ。更新済み得点をstateに持たせれば取得はO(1)。
+    # - ②proposeの状態コピーを軽くする。差分評価がO(1)でも全配列コピーはO(N)。
+    # - 1試行の主な費用は「候補生成＋評価」。最良解更新時のコピーも計測する。
+    # 【注意点】
+    # - proposeは現在解を直接変更しない。copy_stateは最良解を守る独立コピーにする。
+    # - 時間いっぱい回すならiterations=Noneを指定。既定は10000回でも終了する。
+    # - 温度は正数。時間確認は試行の境界なので、重い処理・前処理・出力の余裕を残す。
     """(best_state,best_score,stats)を返す。評価は大きいほど良い。
 
     この入出力は使用方法を示す例。関数自体は標準入力を読みません。
@@ -77,6 +89,19 @@ def mogura_anneal(initial, score, propose, copy_state, iterations=10000,
 
 def mogura_beam_search(initial, expand, evaluate, is_complete, final_score=None,
                        key=None, width=100, max_depth=100, time_limit=None):
+    # 【使うポイント】
+    # - 状態には未来の判断に必要な情報を持つ。expandで合法な次の状態を返す。
+    # - evaluateは途中の「確定得点＋将来の見込み」、final_scoreは完成解の得点。
+    #   どちらも大きいほど良い。max_depthは自分で決めた「1遷移」の回数に合わせる。
+    # 【高速化の優先順】
+    # - ①expandの分岐を減らす → ②評価・状態コピーを軽くする → ③widthを調整する。
+    # - keyで同じ未来の状態をまとめる。評価・キーも差分更新やキャッシュを検討する。
+    # - 幅W・各状態B分岐・深さDなら生成数は概ねD*W*B。各生成・評価の費用も掛かる。
+    # 【注意点】
+    # - 子の生成で親や兄弟の状態を変更しない。共有するデータは変更しないものに限る。
+    # - keyは訪問集合だけでなく末尾等も含める。まとめすぎると必要な候補を失う。
+    # - 一段の全候補を一時保存するため、大きな分岐はメモリも増やす。最適解保証なし。
+    # - 時間切れ・深さ不足で完成解がなければNone。合法な予備解と時間の余裕を用意する。
     """(best_complete,score,stats)を返す。完成解なしは(None,None,stats)。
 
     この入出力は使用方法を示す例。関数自体は標準入力を読みません。

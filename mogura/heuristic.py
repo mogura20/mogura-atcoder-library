@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/9bfcc0557ab1f6feec0911de8c6cf5bd26c11a41/mogura/heuristic.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/5e2e87e76532a30b0dc02658a41527834ced6bd6/mogura/heuristic.py
 """mogura: 評価・状態遷移を差し替える焼きなましとビームサーチ。"""
 
 from heapq import nlargest

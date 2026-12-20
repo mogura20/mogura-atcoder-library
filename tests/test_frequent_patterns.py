@@ -22,6 +22,7 @@ from mogura.dp_patterns import mogura_knapsack01, mogura_sequence_dp, mogura_dig
 from mogura.dfs_patterns import mogura_dfs_events, mogura_tree_euler
 from mogura.median import MoguraMedian
 from mogura.doubling import MoguraDoubling
+from mogura.functional_graph import mogura_functional_graph
 from mogura.sweep import mogura_distinct_cover_segments, mogura_interval_schedule
 from mogura.graph_patterns import mogura_grid_bfs, mogura_bipartite
 from tools.bundle import MODULES, mogura_bundle
@@ -263,6 +264,35 @@ class MoguraFrequentPatterns(unittest.TestCase):
         with self.assertRaises(ValueError):
             MoguraDoubling([0], 0).fold(0, 0)
 
+    def test_functional_graph_exhaustive(self):
+        # 5頂点までの全写像を列挙し、各始点から同じ頂点に戻るまで歩いて比較。
+        for n in range(6):
+            for mapping in itertools.product(range(n), repeat=n):
+                nxt = list(mapping)
+                is_cycle, cycles, distance = mogura_functional_graph(nxt)
+                self.assertEqual(nxt, list(mapping))
+                expected_cycles, expected_distance = [], []
+                for start in range(n):
+                    path = []
+                    v = start
+                    while v not in path:
+                        path.append(v)
+                        v = mapping[v]
+                    expected_distance.append(path.index(v))
+                    if v == start and start == min(path):
+                        expected_cycles.append(path)
+                self.assertEqual(is_cycle, [d == 0 for d in expected_distance])
+                self.assertEqual(cycles, expected_cycles)
+                self.assertEqual(distance, expected_distance)
+
+    def test_functional_graph_long_chain(self):
+        n = 20000
+        nxt = list(range(1, n)) + [n - 2]
+        is_cycle, cycles, distance = mogura_functional_graph(nxt)
+        self.assertEqual(is_cycle, [False] * (n - 2) + [True, True])
+        self.assertEqual(cycles, [[n - 2, n - 1]])
+        self.assertEqual(distance, list(range(n - 2, -1, -1)) + [0])
+
     def test_sweep_and_scheduling(self):
         for _ in range(150):
             intervals = []
@@ -349,7 +379,8 @@ class MoguraFrequentPatterns(unittest.TestCase):
                 self.assertEqual(output.getvalue(), expected)
 
     def test_all_new_modules_bundle_and_runnable_recipes(self):
-        cases = [('dp_state_sequence.py', 'dp_patterns', '3 2\n10 1\n10 1\n10 1\n', '21\n'),
+        cases = [('functional_graph.py', 'functional_graph', '8\n2 3 4 5 6 4 8 7\n', '5\n'),
+                 ('dp_state_sequence.py', 'dp_patterns', '3 2\n10 1\n10 1\n10 1\n', '21\n'),
                  ('dp_digit_constraints.py', 'dp_patterns', '20 3\n3\n', '5\n'),
                  ('dfs_path_colors.py', 'dfs_patterns', '4\n1 2 1 3\n1 2\n2 3\n1 4\n', '1 2 2 2\n'),
                  ('dfs_tree_dp.py', 'dfs_patterns', '3\n1 2\n1 3\n', '5\n')]

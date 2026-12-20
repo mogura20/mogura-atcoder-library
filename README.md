@@ -37,7 +37,7 @@ assert uf.size(0) == 2
 
 ## ライブラリ一覧
 
-全81 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
+全82 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
 
 [使用例・設定方法](docs/usage.md) / [頻出処理の選び方](docs/frequent_patterns.md) / **[DP・DFSを問題設定から使う](docs/dp_dfs.md)** / [Python基本操作メモ](docs/python_notes.md)
 
@@ -85,6 +85,7 @@ assert uf.size(0) == 2
 | グラフ・木 | `mogura_bipartite` | 全成分の二部判定と奇閉路復元 / O(V+E) | [graph_patterns.py](mogura/graph_patterns.py) |
 | グラフ・木 | `mogura_dfs_events` | enter/exitの反復DFS。経路情報の追加・取消 / [使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
 | グラフ・木 | `mogura_tree_euler` | 部分木を半開区間へ変換 / O(n)、[使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
+| グラフ・木 | `mogura_functional_graph` | 関数グラフのサイクル判定・列挙・サイクルまでの距離 / O(n)、[使い方](docs/frequent_patterns.md#関数グラフのサイクル検出) | [functional_graph.py](mogura/functional_graph.py) |
 | グラフ・木 | `MoguraDoubling` | K回後の頂点と移動中の集約 / 問合せO(log K) | [doubling.py](mogura/doubling.py) |
 | 動的計画法 | `mogura_knapsack01` | 0/1ナップサックの最大価値 / O(NW)、[使い方](docs/dp_dfs.md) | [dp_patterns.py](mogura/dp_patterns.py) |
 | 動的計画法 | `mogura_sequence_dp` | 位置ごとの得点・状態間の禁止/得点で列DP / O(NK²) | [dp_patterns.py](mogura/dp_patterns.py) |
@@ -125,7 +126,7 @@ assert uf.size(0) == 2
 | 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチ。評価・遷移・重複キーを差し替え | [heuristic.py](mogura/heuristic.py) |
 | 全探索・探索テンプレート | `MoguraInteractiveIO` | flush付き対話通信とローカル模擬の切替 | [interactive.py](mogura/interactive.py) |
 
-詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全81箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
+詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全82箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
 
 ## 提出用に1ファイルへ展開
 

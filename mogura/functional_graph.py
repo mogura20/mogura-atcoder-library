@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/functional_graph.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/5d291fe4f00f51f793025086f58f7b0595e411ad/mogura/functional_graph.py
 """mogura: 関数グラフ（Functional Graph）のサイクル検出。"""
 
 from collections import deque as _mogura_functional_deque

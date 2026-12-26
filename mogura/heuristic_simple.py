@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/heuristic_simple.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0efe2d280cbc46a648a22e5aaef87e39408afc40/mogura/heuristic_simple.py
 """mogura: 処理順を追いやすいシンプルな焼きなまし・ビームサーチ。
 
 評価は大きいほど良い。費用最小化なら負の費用を返す。

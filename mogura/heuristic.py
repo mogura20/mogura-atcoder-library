@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/5e2e87e76532a30b0dc02658a41527834ced6bd6/mogura/heuristic.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0efe2d280cbc46a648a22e5aaef87e39408afc40/mogura/heuristic.py
 """mogura: 評価・状態遷移を差し替える焼きなましとビームサーチ。
 
 短い基本形から使いたい場合は、同じ階層のheuristic_simple.pyを参照。

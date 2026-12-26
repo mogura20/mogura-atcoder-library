@@ -34,6 +34,7 @@
 
 ## 関連するライブラリ・解説
 
+- [シンプル版から使う焼きなまし・ビームサーチ](heuristic_templates.md)
 - [焼きなまし・ビームサーチの実装](../mogura/heuristic.py) / [使用例](../examples/heuristic_recipes.py)
 - [DP・DFSを問題設定から使う](dp_dfs.md)
 - [全API一覧](../README.md#ライブラリ一覧)：各候補に対応する実装の有無・適用条件を確認できます。

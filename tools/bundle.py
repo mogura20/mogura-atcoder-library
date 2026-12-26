@@ -17,7 +17,7 @@ MODULES = ("basic", "dsu", "fenwick", "segtree", "lazy_segtree", "graph", "lca",
            "geometry", "angle_sort", "trie", "rolling_hash", "enumeration", "heuristic", "interactive",
            "imos", "window", "prefix_count", "ordered_multiset", "interval_set",
            "dp_patterns", "dfs_patterns", "median", "doubling", "sweep", "graph_patterns",
-           "functional_graph")
+           "functional_graph", "heuristic_simple")
 DEPENDENCIES = {"mst": ("dsu",), "prefix_count": ("fenwick",),
                 "interval_set": ("ordered_multiset",)}
 

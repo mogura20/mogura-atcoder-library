@@ -37,7 +37,7 @@ assert uf.size(0) == 2
 
 ## ライブラリ一覧
 
-全82 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
+全84 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
 
 [使用例・設定方法](docs/usage.md) / [頻出処理の選び方](docs/frequent_patterns.md) / **[DP・DFSを問題設定から使う](docs/dp_dfs.md)** / [Python基本操作メモ](docs/python_notes.md)
 
@@ -122,11 +122,13 @@ assert uf.size(0) == 2
 | 文字列 | `MoguraRollingHash` | 二重ハッシュ。区間取得O(1)、衝突の可能性あり | [rolling_hash.py](mogura/rolling_hash.py) |
 | 全探索・探索テンプレート | `mogura_states` | 2/3値などの状態列を逐次列挙 | [enumeration.py](mogura/enumeration.py) |
 | 全探索・探索テンプレート | `mogura_distinct_permutations` | 重複なし順列。外部依存なし | [enumeration.py](mogura/enumeration.py) |
+| 全探索・探索テンプレート | `mogura_anneal_simple` | 固定回数・コピー方式のシンプルな焼きなまし / [使い方](docs/heuristic_templates.md) | [heuristic_simple.py](mogura/heuristic_simple.py) |
+| 全探索・探索テンプレート | `mogura_beam_search_simple` | 固定深さ・全ソート方式のシンプルなビームサーチ | [heuristic_simple.py](mogura/heuristic_simple.py) |
 | 全探索・探索テンプレート | `mogura_anneal` | 焼きなまし。評価・近傍・コピーを差し替え | [heuristic.py](mogura/heuristic.py) |
 | 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチ。評価・遷移・重複キーを差し替え | [heuristic.py](mogura/heuristic.py) |
 | 全探索・探索テンプレート | `MoguraInteractiveIO` | flush付き対話通信とローカル模擬の切替 | [interactive.py](mogura/interactive.py) |
 
-詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全82箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
+詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全84箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
 
 ## 提出用に1ファイルへ展開
 

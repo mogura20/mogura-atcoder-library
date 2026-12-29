@@ -76,7 +76,7 @@ assert uf.size(0) == 2
 | グラフ・木 | `mogura_restore_path` | BFSなどの親配列から、始点から目的地までの頂点列を復元する。到達可否は先に確認 / O(経路長) | [graph.py](mogura/graph.py) |
 | グラフ・木 | `mogura_dfs_orders` | 再帰を使わずに深さ優先探索し、各頂点を訪れる順・探索を終える順・親を返す / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
 | グラフ・木 | `mogura_toposort` | すべての有向辺 `u → v` で `u` が `v` より先に来るよう頂点を並べる。閉路があれば `None` / O(V+E) | [graph.py](mogura/graph.py) |
-| グラフ・木 | `mogura_scc` | 有向グラフで互いに行き来できる頂点を強連結成分にまとめ、トポロジカル順に番号を振る / O(V+E) | [graph.py](mogura/graph.py) |
+| グラフ・木 | `mogura_scc` | 有向グラフで「互いに行き来できる頂点を、ひとつのグループにまとめる」強連結成分分解（SCC）。グループの番号はトポロジカル順 / O(V+E) | [graph.py](mogura/graph.py) |
 | グラフ・木 | `MoguraLCA` | 無向木で2頂点の最小共通祖先や距離（辺数）、指定した頂点のK個上の祖先を求める / 構築O(n log n)、取得O(log n) | [lca.py](mogura/lca.py) |
 | グラフ・木 | `mogura_kruskal` | 無向辺のリストから、各成分を最小コストでつなぐ辺を選ぶ（最小全域森）。総コストと成分数も返す | [mst.py](mogura/mst.py) |
 | グラフ・木 | `mogura_prim` | 隣接リストから、各成分を最小コストでつなぐ辺を選ぶ（最小全域森）。無向辺は両方向に登録 | [mst.py](mogura/mst.py) |

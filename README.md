@@ -56,7 +56,7 @@ assert uf.size(0) == 2
 | 基本・区間処理 | `mogura_count_subarrays_sum` | 和がちょうどKになる空でない連続区間を数える。負数も可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
 | 基本・区間処理 | `mogura_count_subarrays_divisible` | 和がMの倍数になる空でない連続区間を数える。負数も可。Mは正の整数 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
 | 基本・区間処理 | `mogura_count_subarrays_sum_between` | 和がL以上R以下の空でない連続区間を数える。負数も可 / O(n log n) | [prefix_count.py](mogura/prefix_count.py) |
-| 基本・区間処理 | `mogura_distinct_cover_segments` | ラベル付きの区間を重ね、場所ごとに何種類のラベルがあるかを返す。同じラベルが重なっても1種類 / O(q log q) | [sweep.py](mogura/sweep.py) |
+| 基本・区間処理 | `mogura_distinct_cover_segments` | ラベル付きの区間を重ね、場所ごとに何種類のラベルがあるかを返す。「開始・終了の地点だけを順番に見て、種類ごとの出現数を増減する」イベント走査。同じラベルが重なっても1種類 / O(q log q) | [sweep.py](mogura/sweep.py) |
 | 基本・区間処理 | `mogura_interval_schedule` | 「終了が早い予定から選ぶ」貪欲法で、重ならない予定をできるだけ多く選び、元の添字を返す。終了と次の開始が同時でも可 / O(n log n) | [sweep.py](mogura/sweep.py) |
 | データ構造 | `MoguraDSU` | グループを併合し、2点が同じグループかを判定する。代表とサイズの一覧も取得可（Union-Find）。分割不可 / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
 | データ構造 | `MoguraWeightedDSU` | 「BはAより3大きい」「CはBより2大きい」のような関係を登録し、差を求める（この例ではCはAより5大きい）。「CはAより4大きい」など、以前の関係と矛盾する登録は `False` を返す。`diff(a, b)` はBの値からAの値を引いた差、関係が不明なら `None` | [weighted_dsu.py](mogura/weighted_dsu.py) |

@@ -62,8 +62,8 @@ assert uf.size(0) == 2
 | データ構造 | `MoguraWeightedDSU` | 差の制約と矛盾検出。diff(a,b)=p[b]-p[a] | [weighted_dsu.py](mogura/weighted_dsu.py) |
 | データ構造 | `MoguraFenwickTree` | （BIT：Binary Indexed Tree）一点加算・区間和・累積和の二分探索。区間和、転倒数、出現回数の管理、K番目の要素の取得。 / O(log n) | [fenwick.py](mogura/fenwick.py) |
 | データ構造 | `MoguraSegTree` | 一点更新・一点加算。modeで最小値・最大値・合計・最大公約数を選ぶ / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
-| データ構造 | `MoguraRangeSegTree` | 区間加算・区間代入。modeで和/最小値/最大値を選ぶ / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
-| データ構造 | `MoguraLazySegTree` | 任意の更新作用を指定する汎用版。基本用途はMoguraRangeSegTree | [lazy_segtree.py](mogura/lazy_segtree.py) |
+| データ構造 | `MoguraRangeSegTree` | 遅延セグメント木。基本版（通常はこちらで十分）。区間加算・区間代入。modeで和/最小値/最大値を選ぶ / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
+| データ構造 | `MoguraLazySegTree` | 遅延セグメント木。汎用版（独自の演算・更新を定義可能）。任意の更新作用を指定する汎用版。基本用途はMoguraRangeSegTree | [lazy_segtree.py](mogura/lazy_segtree.py) |
 | データ構造 | `MoguraSortedMultiset` | 平方分割の順序付き多重集合。更新・順位O(√n)、前後検索O(log n) | [ordered_multiset.py](mogura/ordered_multiset.py) |
 | データ構造 | `MoguraIntervalSet` | 区間の追加・削除・分割・被覆長。平方分割版 | [interval_set.py](mogura/interval_set.py) |
 | データ構造 | `MoguraMedian` | 追加型の下側中央値と絶対偏差和。追加O(log n) | [median.py](mogura/median.py) |

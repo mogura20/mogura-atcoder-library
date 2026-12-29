@@ -59,7 +59,7 @@ assert uf.size(0) == 2
 | 基本・区間処理 | `mogura_distinct_cover_segments` | ラベル付きの区間を重ね、場所ごとに何種類のラベルがあるかを返す。同じラベルが重なっても1種類 / O(q log q) | [sweep.py](mogura/sweep.py) |
 | 基本・区間処理 | `mogura_interval_schedule` | 重ならない予定をできるだけ多く選び、元の添字を返す。終了と次の開始が同時でも可 / O(n log n) | [sweep.py](mogura/sweep.py) |
 | データ構造 | `MoguraDSU` | グループを併合し、2点が同じグループかを判定する。代表とサイズの一覧も取得可（Union-Find）。分割不可 / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
-| データ構造 | `MoguraWeightedDSU` | 2点間の差を指定して矛盾を検出する。`diff(a, b)` は `p[b] - p[a]`、未連結なら `None` | [weighted_dsu.py](mogura/weighted_dsu.py) |
+| データ構造 | `MoguraWeightedDSU` | 「BはAより3大きい」「CはBより2大きい」のような関係を登録し、差を求める（この例ではCはAより5大きい）。「CはAより4大きい」など、以前の関係と矛盾する登録は `False` を返す。`diff(a, b)` はBの値からAの値を引いた差、関係が不明なら `None` | [weighted_dsu.py](mogura/weighted_dsu.py) |
 | データ構造 | `MoguraFenwickTree` | 1点加算・区間和・転倒数の集計に使う（BIT）。非負配列なら累積和が初めてK以上になる位置も探せる / 加算・取得・探索O(log n) | [fenwick.py](mogura/fenwick.py) |
 | データ構造 | `MoguraSegTree` | 1点に代入・加算する。区間の最小値・最大値・和・最大公約数を `mode` で選べる。単調な条件で右端も探索可 / O(log n) / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
 | データ構造 | `MoguraRangeSegTree` | 1点や区間全体に加算・代入する。区間の和・最小値・最大値を `mode` で選べる（遅延セグメント木） / O(log n) / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |

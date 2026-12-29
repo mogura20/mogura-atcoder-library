@@ -43,90 +43,90 @@ assert uf.size(0) == 2
 
 | 分野 | API | 用途・条件 | 実装 |
 |---|---|---|---|
-| 基本・区間処理 | `mogura_compress` | 座標圧縮。元の値と辞書も返す / O(n log n) | [basic.py](mogura/basic.py) |
-| 基本・区間処理 | `mogura_prefix_sum` | 1次元累積和 / O(n) | [basic.py](mogura/basic.py) |
-| 基本・区間処理 | `mogura_bisect_int` | 整数二分探索。判定の単調性が必要 | [basic.py](mogura/basic.py) |
-| 基本・区間処理 | `MoguraPrefixSum2D` | 2次元累積和。長方形の和 / 前処理O(HW)、問合せO(1) | [range_utils.py](mogura/range_utils.py) |
-| 基本・区間処理 | `mogura_subarrays_sum_leq` | 非負配列のしゃくとり。区間和がK以下となる連続部分配列の個数と最長の長さ / O(n) | [range_utils.py](mogura/range_utils.py) |
-| 基本・区間処理 | `mogura_true_runs` | 要素条件が真の連続区間一覧 / O(n) | [range_utils.py](mogura/range_utils.py) |
-| 基本・区間処理 | `MoguraImos` | オフライン区間加算 / add O(1)、復元O(n) | [imos.py](mogura/imos.py) |
-| 基本・区間処理 | `MoguraImos2D` | オフライン長方形加算 / add O(1)、復元O(HW) | [imos.py](mogura/imos.py) |
-| 基本・区間処理 | `mogura_subarrays_distinct_leq` | K種類以下の区間数・最長長 / O(n) | [window.py](mogura/window.py) |
-| 基本・区間処理 | `mogura_subarrays_cover` | 指定した全種類を含む区間数 / O(n) | [window.py](mogura/window.py) |
-| 基本・区間処理 | `mogura_count_subarrays_sum` | 和がKの区間数。負数可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
-| 基本・区間処理 | `mogura_count_subarrays_divisible` | 和がMの倍数の区間数。負数可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
-| 基本・区間処理 | `mogura_count_subarrays_sum_between` | 和がL〜Rの区間数。負数可 / O(n log n) | [prefix_count.py](mogura/prefix_count.py) |
-| 基本・区間処理 | `mogura_distinct_cover_segments` | 同じラベルの重複を除いた被覆種類数のイベント走査 | [sweep.py](mogura/sweep.py) |
-| 基本・区間処理 | `mogura_interval_schedule` | 重ならない半開区間を最大個数選択 / O(n log n) | [sweep.py](mogura/sweep.py) |
-| データ構造 | `MoguraDSU` | Union-Find。併合成功判定unite、代表一覧roots、サイズ一覧group_sizes / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
-| データ構造 | `MoguraWeightedDSU` | 差の制約と矛盾検出。diff(a,b)=p[b]-p[a] | [weighted_dsu.py](mogura/weighted_dsu.py) |
-| データ構造 | `MoguraFenwickTree` | （BIT：Binary Indexed Tree）一点加算・区間和・累積和の二分探索。区間和、転倒数、出現回数の管理、K番目の要素の取得。 / O(log n) | [fenwick.py](mogura/fenwick.py) |
-| データ構造 | `MoguraSegTree` | 一点更新・一点加算。modeで最小値・最大値・合計・最大公約数を選ぶ / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
-| データ構造 | `MoguraRangeSegTree` | 遅延セグメント木。基本版（通常はこちらで十分）。区間加算・区間代入。modeで和/最小値/最大値を選ぶ / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
-| データ構造 | `MoguraLazySegTree` | 遅延セグメント木。汎用版（独自の演算・更新を定義可能）。任意の更新作用を指定する汎用版。基本用途はMoguraRangeSegTree | [lazy_segtree.py](mogura/lazy_segtree.py) |
-| データ構造 | `MoguraSortedMultiset` | 平方分割の順序付き多重集合。更新・順位O(√n)、前後検索O(log n) | [ordered_multiset.py](mogura/ordered_multiset.py) |
-| データ構造 | `MoguraIntervalSet` | 区間の追加・削除・分割・被覆長。平方分割版 | [interval_set.py](mogura/interval_set.py) |
-| データ構造 | `MoguraMedian` | 追加型の下側中央値と絶対偏差和。追加O(log n) | [median.py](mogura/median.py) |
-| グラフ・木 | `mogura_bfs` | 重みなし最短路。単一/複数始点 / O(V+E) | [graph.py](mogura/graph.py) |
-| グラフ・木 | `mogura_zero_one_bfs` | 0/1重み最短路。単一/複数始点 / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
-| グラフ・木 | `mogura_dijkstra` | 非負重み最短路。単一/複数始点 | [graph.py](mogura/graph.py) |
-| グラフ・木 | `mogura_bellman_ford` | 負辺最短路。負閉路の影響を-infで返す / O(VE+V+E) | [graph_extra.py](mogura/graph_extra.py) |
-| グラフ・木 | `mogura_floyd_warshall` | 全点対最短路。負閉路の影響も判定 / O(V³) | [graph_extra.py](mogura/graph_extra.py) |
-| グラフ・木 | `mogura_restore_path` | 親配列から経路を復元 / O(経路長) | [graph.py](mogura/graph.py) |
-| グラフ・木 | `mogura_dfs_orders` | 反復DFS。行きがけ順・帰りがけ順・親 / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
-| グラフ・木 | `mogura_toposort` | 有向グラフの順序。閉路ならNone / O(V+E) | [graph.py](mogura/graph.py) |
-| グラフ・木 | `mogura_scc` | 強連結成分。成分番号はトポロジカル順 / O(V+E) | [graph.py](mogura/graph.py) |
-| グラフ・木 | `MoguraLCA` | 木のLCA・祖先・距離 / 前処理O(n log n)、問合せO(log n) | [lca.py](mogura/lca.py) |
-| グラフ・木 | `mogura_kruskal` | 辺リストから最小全域森。成分数も返す | [mst.py](mogura/mst.py) |
-| グラフ・木 | `mogura_prim` | 隣接リストから最小全域森。全成分を処理 | [mst.py](mogura/mst.py) |
-| グラフ・木 | `MoguraHopcroftKarp` | 最大二部マッチング。反復DFS / O((V+E)√V) | [matching.py](mogura/matching.py) |
-| グラフ・木 | `MoguraBipartiteMatching` | 最大二部マッチング。BFS増加路法 / O(L*(L+R+E)) | [matching.py](mogura/matching.py) |
-| グラフ・木 | `mogura_grid_bfs` | 壁あり上下左右・複数始点の距離行列 / O(HW) | [graph_patterns.py](mogura/graph_patterns.py) |
-| グラフ・木 | `mogura_bipartite` | 全成分の二部判定と奇閉路復元 / O(V+E) | [graph_patterns.py](mogura/graph_patterns.py) |
-| グラフ・木 | `mogura_dfs_events` | enter/exitの反復DFS。経路情報の追加・取消 / [使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
-| グラフ・木 | `mogura_tree_euler` | 部分木を半開区間へ変換 / O(n)、[使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
-| グラフ・木 | `mogura_functional_graph` | 関数グラフのサイクル判定・列挙・サイクルまでの距離 / O(n)、[使い方](docs/frequent_patterns.md#関数グラフのサイクル検出) | [functional_graph.py](mogura/functional_graph.py) |
-| グラフ・木 | `MoguraDoubling` | K回後の頂点と移動中の集約 / 問合せO(log K) | [doubling.py](mogura/doubling.py) |
-| 動的計画法 | `mogura_knapsack01` | 0/1ナップサックの最大価値 / O(NW)、[使い方](docs/dp_dfs.md) | [dp_patterns.py](mogura/dp_patterns.py) |
-| 動的計画法 | `mogura_sequence_dp` | 位置ごとの得点・状態間の禁止/得点で列DP / O(NK²) | [dp_patterns.py](mogura/dp_patterns.py) |
-| 動的計画法 | `mogura_digit_dp` | 上限付き整数の桁DP。状態・遷移・終端判定を指定 | [dp_patterns.py](mogura/dp_patterns.py) |
-| 動的計画法 | `mogura_lis` | LISと添字復元。狭義増加/非減少 / O(n log n) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_lcs` | LCSと要素列復元 / O(nm) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_hamiltonian_cost` | Hamiltonian path/TSP。始点・巡回を指定 / O(n²2^n) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_interval_dp` | 二つの区間を結合する区間DP。追加コストを指定 / O(n³) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_grid_path_count` | 右/下移動の経路数。壁とmodを指定 / O(HW) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_tree_independent_set` | 木の最大重み独立集合と頂点復元 / O(n) | [dp.py](mogura/dp.py) |
-| 動的計画法 | `mogura_expected_steps` | 正の前進量・確率から到達までの期待回数 | [dp.py](mogura/dp.py) |
-| 数学・数論 | `mogura_sieve` | 素数列挙 / O(N log log N) | [number_theory.py](mogura/number_theory.py) |
-| 数学・数論 | `mogura_factorize` | 単発の素因数分解 / O(√N) | [number_theory.py](mogura/number_theory.py) |
-| 数学・数論 | `MoguraOsaK` | 最小素因数を前計算し大量の素因数分解に対応 | [math_extra.py](mogura/math_extra.py) |
-| 数学・数論 | `mogura_divisors` | 正整数の約数を昇順で列挙 / O(√N) | [math_extra.py](mogura/math_extra.py) |
-| 数学・数論 | `mogura_extgcd` | 拡張Euclid。(g,x,y)、a*x+b*y=g | [number_theory.py](mogura/number_theory.py) |
-| 数学・数論 | `MoguraComb` | 素数modのnCr/nPr。n<modが前提 / 問合せO(1) | [number_theory.py](mogura/number_theory.py) |
-| 数学・数論 | `mogura_ceil_div` | floatを使わない整数切り上げ。負数も可 | [math_extra.py](mogura/math_extra.py) |
-| 数学・数論 | `mogura_base_digits` | 任意基数の桁リスト。上位から返す | [math_extra.py](mogura/math_extra.py) |
-| 数学・数論 | `mogura_team_sizes` | 人数配分の整数分割/組成を逐次列挙 | [math_extra.py](mogura/math_extra.py) |
-| 幾何・行列 | `mogura_angle_sort` | 整数の外積による偏角ソート。中心・方向・同角の順を指定 / [使い方](docs/angle_sort.md) | [angle_sort.py](mogura/angle_sort.py) |
-| 幾何・行列 | `mogura_cross` | 2次元ベクトルの外積 | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_dot` | 2次元ベクトルの内積 | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_distance_squared` | 距離の二乗。平方根を取らず比較できる | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_segments_intersect` | 整数座標の閉線分交差。端点・重なり・長さ0も可 | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_rotate_point` | 中心指定の反時計回り回転。角度は度 | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_transpose` | 行列の転置。リストのリストで返す | [geometry.py](mogura/geometry.py) |
-| 幾何・行列 | `mogura_rotate_grid` | 行列の時計回り90度回転。回数指定可 | [geometry.py](mogura/geometry.py) |
-| 文字列 | `mogura_z_algorithm` | 先頭との最長共通接頭辞長 / O(n) | [string.py](mogura/string.py) |
-| 文字列 | `mogura_z_search` | 重なりを含む全出現位置。固定区切り文字不要 | [string.py](mogura/string.py) |
-| 文字列 | `mogura_manacher` | 奇数/偶数回文の半径 / O(n) | [string.py](mogura/string.py) |
-| 文字列 | `mogura_run_length` | 連続する同じ値を(value,count)へ圧縮 / O(n) | [string.py](mogura/string.py) |
-| 文字列 | `MoguraTrie` | 文字列挿入・前方一致数・全ペアのLCP長総和 | [trie.py](mogura/trie.py) |
-| 文字列 | `MoguraRollingHash` | 二重ハッシュ。区間取得O(1)、衝突の可能性あり | [rolling_hash.py](mogura/rolling_hash.py) |
-| 全探索・探索テンプレート | `mogura_states` | 2/3値などの状態列を逐次列挙 | [enumeration.py](mogura/enumeration.py) |
-| 全探索・探索テンプレート | `mogura_distinct_permutations` | 重複なし順列。外部依存なし | [enumeration.py](mogura/enumeration.py) |
-| 全探索・探索テンプレート | `mogura_anneal_simple` | 固定回数・コピー方式のシンプルな焼きなまし / [使い方](docs/heuristic_templates.md) | [heuristic_simple.py](mogura/heuristic_simple.py) |
-| 全探索・探索テンプレート | `mogura_beam_search_simple` | 固定深さ・全ソート方式のシンプルなビームサーチ | [heuristic_simple.py](mogura/heuristic_simple.py) |
-| 全探索・探索テンプレート | `mogura_anneal` | 焼きなまし。評価・近傍・コピーを差し替え | [heuristic.py](mogura/heuristic.py) |
-| 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチ。評価・遷移・重複キーを差し替え | [heuristic.py](mogura/heuristic.py) |
-| 全探索・探索テンプレート | `MoguraInteractiveIO` | flush付き対話通信とローカル模擬の切替 | [interactive.py](mogura/interactive.py) |
+| 基本・区間処理 | `mogura_compress` | 値を小さい順に0からの連番に置き換える（座標圧縮）。元の値の一覧と対応表も返す / O(n log n) | [basic.py](mogura/basic.py) |
+| 基本・区間処理 | `mogura_prefix_sum` | 先頭に0を置いた累積和 `S` を作る。区間 `[l, r)` の和は `S[r] - S[l]` / 構築O(n)、取得O(1) | [basic.py](mogura/basic.py) |
+| 基本・区間処理 | `mogura_bisect_int` | 単調な条件を満たす最小または最大の整数を二分探索する。真偽が一度だけ切り替わる範囲を指定 | [basic.py](mogura/basic.py) |
+| 基本・区間処理 | `MoguraPrefixSum2D` | 2次元累積和で長方形の和を求める。0と1の表なら範囲内の1の個数がわかる。更新不可 / 構築O(HW)、取得O(1) | [range_utils.py](mogura/range_utils.py) |
+| 基本・区間処理 | `mogura_subarrays_sum_leq` | 非負配列で、和がK以下の空でない連続区間の個数と最大長を求める（しゃくとり法） / O(n) | [range_utils.py](mogura/range_utils.py) |
+| 基本・区間処理 | `mogura_true_runs` | 偶数が続く範囲など、条件を満たす要素が連続する区間をひとまとまりずつ返す / O(n) | [range_utils.py](mogura/range_utils.py) |
+| 基本・区間処理 | `MoguraImos` | 複数の区間に加算し、最後に各位置の合計をまとめて求める（いもす法） / 加算O(1)、復元O(n) | [imos.py](mogura/imos.py) |
+| 基本・区間処理 | `MoguraImos2D` | 複数の長方形に加算し、最後に各マスの合計を求める。重なりの集計に使える / 加算O(1)、復元O(HW) | [imos.py](mogura/imos.py) |
+| 基本・区間処理 | `mogura_subarrays_distinct_leq` | 異なる値がK種類以下の空でない連続区間の個数と最大長を求める。文字列や負数も可 / O(n) | [window.py](mogura/window.py) |
+| 基本・区間処理 | `mogura_subarrays_cover` | 指定した全種類を含む空でない連続区間を数える。各種類は1つあればよい / O(n + 指定数) | [window.py](mogura/window.py) |
+| 基本・区間処理 | `mogura_count_subarrays_sum` | 和がちょうどKになる空でない連続区間を数える。負数も可 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_count_subarrays_divisible` | 和がMの倍数になる空でない連続区間を数える。負数も可。Mは正の整数 / 期待O(n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_count_subarrays_sum_between` | 和がL以上R以下の空でない連続区間を数える。負数も可 / O(n log n) | [prefix_count.py](mogura/prefix_count.py) |
+| 基本・区間処理 | `mogura_distinct_cover_segments` | ラベル付きの区間を重ね、場所ごとに何種類のラベルがあるかを返す。同じラベルが重なっても1種類 / O(q log q) | [sweep.py](mogura/sweep.py) |
+| 基本・区間処理 | `mogura_interval_schedule` | 重ならない予定をできるだけ多く選び、元の添字を返す。終了と次の開始が同時でも可 / O(n log n) | [sweep.py](mogura/sweep.py) |
+| データ構造 | `MoguraDSU` | グループを併合し、2点が同じグループかを判定する。代表とサイズの一覧も取得可（Union-Find）。分割不可 / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
+| データ構造 | `MoguraWeightedDSU` | 2点間の差を指定して矛盾を検出する。`diff(a, b)` は `p[b] - p[a]`、未連結なら `None` | [weighted_dsu.py](mogura/weighted_dsu.py) |
+| データ構造 | `MoguraFenwickTree` | 1点加算・区間和・転倒数の集計に使う（BIT）。非負配列なら累積和が初めてK以上になる位置も探せる / 加算・取得・探索O(log n) | [fenwick.py](mogura/fenwick.py) |
+| データ構造 | `MoguraSegTree` | 1点に代入・加算する。区間の最小値・最大値・和・最大公約数を `mode` で選べる。単調な条件で右端も探索可 / O(log n) / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
+| データ構造 | `MoguraRangeSegTree` | 1点や区間全体に加算・代入する。区間の和・最小値・最大値を `mode` で選べる（遅延セグメント木） / O(log n) / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
+| データ構造 | `MoguraLazySegTree` | 区間の更新と集計を自分で定義する汎用版。例えば各値を `ax + b` に変え、区間和を求める / O(log n) | [lazy_segtree.py](mogura/lazy_segtree.py) |
+| データ構造 | `MoguraSortedMultiset` | 重複を許して値を追加・削除し、K番目に小さい値や指定値の前後の値を探す / 更新・順位は償却O(√n)、前後検索O(log n) | [ordered_multiset.py](mogura/ordered_multiset.py) |
+| データ構造 | `MoguraIntervalSet` | 整数の区間を追加・削除し、重なりを除いた全体の長さを求める。指定した点を含むかも判定できる | [interval_set.py](mogura/interval_set.py) |
+| データ構造 | `MoguraMedian` | 数を追加しながら、中央値と各値から中央値までの距離の総和を求める。偶数個なら中央の小さい方 / 追加O(log n)、取得O(1) | [median.py](mogura/median.py) |
+| グラフ・木 | `mogura_bfs` | 重みのないグラフで、最寄りの始点から各頂点までの最小辺数と親を求める。複数始点可 / O(V+E) | [graph.py](mogura/graph.py) |
+| グラフ・木 | `mogura_zero_one_bfs` | 辺の重みが0か1のとき、各頂点までの最短距離と親を求める。複数始点可 / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
+| グラフ・木 | `mogura_dijkstra` | 辺の重みがすべて0以上のとき、各頂点までの最短距離と親を求める。複数始点可 | [graph.py](mogura/graph.py) |
+| グラフ・木 | `mogura_bellman_ford` | 1つの始点からの最短距離を求める。負の辺も使え、負閉路の影響を受ける頂点は `-inf` / O(VE+V+E) | [graph_extra.py](mogura/graph_extra.py) |
+| グラフ・木 | `mogura_floyd_warshall` | すべての頂点間の最短距離を求める。到達不能なら `inf`、負閉路を経由できるなら `-inf` / O(V³) | [graph_extra.py](mogura/graph_extra.py) |
+| グラフ・木 | `mogura_restore_path` | BFSなどの親配列から、始点から目的地までの頂点列を復元する。到達可否は先に確認 / O(経路長) | [graph.py](mogura/graph.py) |
+| グラフ・木 | `mogura_dfs_orders` | 再帰を使わずに深さ優先探索し、各頂点を訪れる順・探索を終える順・親を返す / O(V+E) | [graph_extra.py](mogura/graph_extra.py) |
+| グラフ・木 | `mogura_toposort` | すべての有向辺 `u → v` で `u` が `v` より先に来るよう頂点を並べる。閉路があれば `None` / O(V+E) | [graph.py](mogura/graph.py) |
+| グラフ・木 | `mogura_scc` | 有向グラフで互いに行き来できる頂点を強連結成分にまとめ、トポロジカル順に番号を振る / O(V+E) | [graph.py](mogura/graph.py) |
+| グラフ・木 | `MoguraLCA` | 無向木で2頂点の最小共通祖先や距離（辺数）、指定した頂点のK個上の祖先を求める / 構築O(n log n)、取得O(log n) | [lca.py](mogura/lca.py) |
+| グラフ・木 | `mogura_kruskal` | 無向辺のリストから、各成分を最小コストでつなぐ辺を選ぶ（最小全域森）。総コストと成分数も返す | [mst.py](mogura/mst.py) |
+| グラフ・木 | `mogura_prim` | 隣接リストから、各成分を最小コストでつなぐ辺を選ぶ（最小全域森）。無向辺は両方向に登録 | [mst.py](mogura/mst.py) |
+| グラフ・木 | `MoguraHopcroftKarp` | 二部グラフで各頂点を1回まで使い、左右のペアをできるだけ多く作る。大規模な入力向け / O((V+E)√V) | [matching.py](mogura/matching.py) |
+| グラフ・木 | `MoguraBipartiteMatching` | 二部グラフで頂点が重ならない最大ペア数とペア一覧を求める。辺を追加して再計算可 / O(L×(L+R+E)) | [matching.py](mogura/matching.py) |
+| グラフ・木 | `mogura_grid_bfs` | 壁を避けて上下左右に進み、最寄りの始点から各マスへの最短手数を求める。複数始点可 / O(HW) | [graph_patterns.py](mogura/graph_patterns.py) |
+| グラフ・木 | `mogura_bipartite` | 無向グラフで隣同士が別の色になるよう2色で塗り分ける。できなければ奇数長の閉路を返す / O(V+E) | [graph_patterns.py](mogura/graph_patterns.py) |
+| グラフ・木 | `mogura_dfs_events` | DFSで各頂点に入るときと出るときに頂点と親を返す。経路上の値の追加・取り消しに使える / O(V+E) / [使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
+| グラフ・木 | `mogura_tree_euler` | 無向木の各部分木が配列の1区間に収まるよう頂点を並べる。部分木の和や一括更新に使える / O(n) / [使い方](docs/dp_dfs.md) | [dfs_patterns.py](mogura/dfs_patterns.py) |
+| グラフ・木 | `mogura_functional_graph` | 各頂点の行き先が1つのグラフで、全サイクルと各頂点からサイクルまでの歩数を求める / O(n) / [使い方](docs/frequent_patterns.md#関数グラフのサイクル検出) | [functional_graph.py](mogura/functional_graph.py) |
+| グラフ・木 | `MoguraDoubling` | 行き先が各頂点に1つのとき、K回移動後の位置や途中の得点の合計を求める。最大移動回数を指定 / 取得O(log K) | [doubling.py](mogura/doubling.py) |
+| 動的計画法 | `mogura_knapsack01` | 各品物を1個まで選び、総重量がW以下での最大価値を求める（0/1ナップサック）。重さは非負整数 / O(NW) / [使い方](docs/dp_dfs.md) | [dp_patterns.py](mogura/dp_patterns.py) |
+| 動的計画法 | `mogura_sequence_dp` | 各位置でK通りから1つずつ選んで合計点を最大化する。「前日と同じ行動は禁止」などの条件も指定可 / O(NK²) | [dp_patterns.py](mogura/dp_patterns.py) |
+| 動的計画法 | `mogura_digit_dp` | 「各桁の和が3の倍数」などの条件を満たす上限以下の正整数を数える（桁DP）。0を含める設定も可 | [dp_patterns.py](mogura/dp_patterns.py) |
+| 動的計画法 | `mogura_lis` | 最長増加部分列の長さと元の添字を求める。`strict=False` なら同じ値が続いてもよい / O(n log n) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_lcs` | 2つの列から順序を保って取り出せる最長の共通部分列とその長さを求める。飛び飛びでも可 / O(nm) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_hamiltonian_cost` | 全頂点を1回ずつ訪れる最小コストを求める。始点の固定や始点に戻る巡回（TSP）も可 / O(n²2ⁿ) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_interval_dp` | 隣り合う区間を順にまとめる最小コストを全区間について求める。結合時の追加コストを指定 / O(n³) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_grid_path_count` | 壁を避けて左上から右下へ、右と下だけで進む経路を数える。`mod=None` で正確な個数を返す / O(HW) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_tree_independent_set` | 無向木で隣り合う頂点を同時に選ばず、重みの合計を最大化する。選んだ頂点も返す / O(n) | [dp.py](mogura/dp.py) |
+| 動的計画法 | `mogura_expected_steps` | 歩数と確率から、ゴールに着くか通り過ぎるまでの試行回数の期待値を求める。歩数は正、確率の合計は1 | [dp.py](mogura/dp.py) |
+| 数学・数論 | `mogura_sieve` | N以下の素数を小さい順にすべて列挙する / O(N log log N) | [number_theory.py](mogura/number_theory.py) |
+| 数学・数論 | `mogura_factorize` | 正整数を素因数分解し、各素因数とその指数を辞書で返す。少数の問い合わせ向け / O(√N) | [number_theory.py](mogura/number_theory.py) |
+| 数学・数論 | `MoguraOsaK` | 上限まで前計算し、範囲内の正整数を何度も素因数分解する。指数の辞書か素因数のリストを返す / 1回O(log n) | [math_extra.py](mogura/math_extra.py) |
+| 数学・数論 | `mogura_divisors` | 正整数Nの約数を1から小さい順に列挙する / O(√N) | [math_extra.py](mogura/math_extra.py) |
+| 数学・数論 | `mogura_extgcd` | 整数aとbの最大公約数gと、`ax + by = g` を満たす整数x、yを求める。負数や0も可 | [number_theory.py](mogura/number_theory.py) |
+| 数学・数論 | `MoguraComb` | 組み合わせ数 `nCr` と順列数 `nPr` を素数 `mod` で割った余りを求める。`n ≤ 前計算の上限 < mod` / 取得O(1) | [number_theory.py](mogura/number_theory.py) |
+| 数学・数論 | `mogura_ceil_div` | 整数の割り算を小数に変換せずに切り上げる。負数も可。分母は0以外 | [math_extra.py](mogura/math_extra.py) |
+| 数学・数論 | `mogura_base_digits` | 非負整数をB進法に変換し、上の桁から順に整数のリストで返す。Bは2以上 | [math_extra.py](mogura/math_extra.py) |
+| 数学・数論 | `mogura_team_sizes` | 全チームが1人以上になる人数配分を列挙する。チームを区別するか選べる。個人の割り当ては含まない | [math_extra.py](mogura/math_extra.py) |
+| 幾何・行列 | `mogura_angle_sort` | 整数座標の点を角度順に並べる（偏角ソート）。中心・開始方向・回転方向・同角の順を指定可 / O(n log n) / [使い方](docs/angle_sort.md) | [angle_sort.py](mogura/angle_sort.py) |
+| 幾何・行列 | `mogura_cross` | ベクトルOAとOBの外積を求める。OからAへ向かうとき、正ならBは左側、負なら右側 | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_dot` | ベクトルOAとOBの内積を求める。長さがともに正なら、内積が0かどうかで直交を判定できる | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_distance_squared` | 2点間の距離の二乗を求める。平方根を取らずに距離の大小を比較できる | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_segments_intersect` | 整数座標の2線分が交わるか判定する。端点での接触・重なり・長さ0の線分も扱える | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_rotate_point` | 指定した中心の周りに点を反時計回りに回転し、移動後の座標を返す。角度は度で指定 | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_transpose` | 行と列を入れ替えた行列を新しい二重リストで返す。各行の長さをそろえる / O(HW) | [geometry.py](mogura/geometry.py) |
+| 幾何・行列 | `mogura_rotate_grid` | グリッドを時計回りに90度ずつ指定回数だけ回す。負の回数なら反時計回り | [geometry.py](mogura/geometry.py) |
+| 文字列 | `mogura_z_algorithm` | 文字列の各位置から、先頭と何文字連続で一致するかを求める。配列にも使える / O(n) | [string.py](mogura/string.py) |
+| 文字列 | `mogura_z_search` | パターンが現れる開始位置を重なりも含めてすべて返す。`ababa` の `aba` なら `[0, 2]` / O(n+m) | [string.py](mogura/string.py) |
+| 文字列 | `mogura_manacher` | 文字を中心とする奇数長の回文と、文字の間を中心とする偶数長の回文の最大半径を各位置で求める / O(n) | [string.py](mogura/string.py) |
+| 文字列 | `mogura_run_length` | 同じ値の連続を `(値, 回数)` にまとめる。`aaabb` なら `[('a', 3), ('b', 2)]` / O(n) | [string.py](mogura/string.py) |
+| 文字列 | `MoguraTrie` | 文字列を追加し、完全一致・前方一致の件数を調べる。全ペアの共通接頭辞の長さの合計も求められる | [trie.py](mogura/trie.py) |
+| 文字列 | `MoguraRollingHash` | 部分文字列を二重ハッシュで比較する。異なる文字列でもハッシュが一致することがある / 構築O(n)、比較O(1) | [rolling_hash.py](mogura/rolling_hash.py) |
+| 全探索・探索テンプレート | `mogura_states` | 各位置でB通りから選び、長さNの列をすべて列挙する。Bが2なら「選ぶ・選ばない」の全探索に使える | [enumeration.py](mogura/enumeration.py) |
+| 全探索・探索テンプレート | `mogura_distinct_permutations` | 同じ値を含む列の並べ替えを、重複を除いて辞書順に列挙する。要素数が少ない場合に使う | [enumeration.py](mogura/enumeration.py) |
+| 全探索・探索テンプレート | `mogura_anneal_simple` | 解のコピーを少しずつ変え、指定回数の焼きなましで見つけた最良の解と得点を返す / [使い方](docs/heuristic_templates.md) | [heuristic_simple.py](mogura/heuristic_simple.py) |
+| 全探索・探索テンプレート | `mogura_beam_search_simple` | 各手で得点上位の候補だけを残し、指定手数後の最良の候補と得点を返す（ビームサーチ） | [heuristic_simple.py](mogura/heuristic_simple.py) |
+| 全探索・探索テンプレート | `mogura_anneal` | 焼きなましで高得点の解を探す。回数・時間の上限と、候補の作り方・評価・コピー方法を指定できる | [heuristic.py](mogura/heuristic.py) |
+| 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチで得点の高い完成解を探す。途中と完成時の評価を分けられ、重複除去や時間制限にも対応 | [heuristic.py](mogura/heuristic.py) |
+| 全探索・探索テンプレート | `MoguraInteractiveIO` | 対話問題で質問と最終回答を送信し、自動で `flush` する。手元のテストでは模擬応答に切り替えられる | [interactive.py](mogura/interactive.py) |
 
 詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全84箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
 

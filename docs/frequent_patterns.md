@@ -62,6 +62,38 @@ assert s.count(2) == 1
 
 平衡木ではなく、外部パッケージ不要の平方分割版です。更新・順位・k番目は償却または最悪O(√N)、前後の値の取得はO(log N)。リストへの毎回の挿入O(N)を避けますが、すべての操作がO(log N)になるわけではありません。将来追加される値を先読みできる場合は、座標圧縮＋Fenwick Treeを選ぶ方法もあります。
 
+### 重複を除くならMoguraSortedSet
+
+実装：[ordered_set.py](../mogura/ordered_set.py)
+
+「値を追加・削除しながら、小さい順で管理する」点は多重集合と同じですが、同じ値は1個だけ保持します。例えば、未使用の番号や異なる座標の左右の点を探す問題に使えます。
+
+```python
+from mogura.ordered_set import MoguraSortedSet
+
+s = MoguraSortedSet([2, 2, 5])
+assert list(s) == [2, 5]      # 初期値の重複も除く
+assert not s.add(2)          # 登録済みなので追加しない
+assert s.add(4)              # 新しい値なら追加成功
+assert list(s) == [2, 4, 5]
+assert s[1] == 4             # 異なる値の小さい方から2番目
+assert s.ge(3) == 4          # 3以上の最小値
+assert s.lt(4) == 2          # 4未満の最大値
+assert s.discard(2)
+assert 2 not in s            # 1回の削除でなくなる
+```
+
+| 選び方 | MoguraSortedMultiset | MoguraSortedSet |
+|---|---|---|
+| 同じ値を2回追加 | 2個保持 | 1個保持 |
+| `add(x)`の戻り値 | `None` | 新規追加なら`True`、登録済みなら`False` |
+| `count(x)` | 重複数 | 0か1 |
+| K番目・順位 | 重複も数える | 異なる値だけ数える |
+
+`discard`、`lt/le/gt/ge`、`s[k]`、`bisect_left/right`は同じ書き方です。追加・削除は償却O(√N)、順位・K番目はO(√N)、前後検索はO(log N)。外部の`sortedcontainers.SortedSet`と全機能が同じではなく、集合演算・スライス・`pop`・`key`指定はありません。
+
+提出用には`python3 tools/bundle.py ordered_set --main main.py --source-ref <公開済みSHA> --output submission.py`で展開できます。依存する`ordered_multiset`も自動で含まれます。手動コピーなら両ファイルのコードとSourceコメントを残してください。
+
 ## 4. 累積和＋数え上げ：負数があっても区間を数える
 
 実装：[prefix_count.py](../mogura/prefix_count.py)

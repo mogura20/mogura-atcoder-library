@@ -37,7 +37,7 @@ assert uf.size(0) == 2
 
 ## ライブラリ一覧
 
-全84 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
+全85 APIを分野別にまとめています。実装はすべて同じ`mogura/`階層にあり、一覧の「実装」から開けます。
 
 [使用例・設定方法](docs/usage.md) / [頻出処理の選び方](docs/frequent_patterns.md) / **[DP・DFSを問題設定から使う](docs/dp_dfs.md)** / [Python基本操作メモ](docs/python_notes.md)
 
@@ -65,6 +65,7 @@ assert uf.size(0) == 2
 | データ構造 | `MoguraRangeSegTree` | 1点や区間全体に加算・代入する。区間の和・最小値・最大値を `mode` で選べる（遅延セグメント木） / O(log n) / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
 | データ構造 | `MoguraLazySegTree` | 区間の更新と集計を自分で定義する汎用版。例えば各値を `ax + b` に変え、区間和を求める / O(log n) | [lazy_segtree.py](mogura/lazy_segtree.py) |
 | データ構造 | `MoguraSortedMultiset` | 重複を許して値を追加・削除し、K番目に小さい値や指定値の前後の値を探す / 更新・順位は償却O(√n)、前後検索O(log n) | [ordered_multiset.py](mogura/ordered_multiset.py) |
+| データ構造 | `MoguraSortedSet` | 「値を追加・削除しながら、小さい順で管理する」重複なしの集合。同じ値は1個だけ保持し、K番目や前後の値を探す / 更新は償却O(√n)、前後検索O(log n) / [使い方](docs/frequent_patterns.md#重複を除くならmogurasortedset) | [ordered_set.py](mogura/ordered_set.py) |
 | データ構造 | `MoguraIntervalSet` | 整数の区間を追加・削除し、重なりを除いた全体の長さを求める。指定した点を含むかも判定できる | [interval_set.py](mogura/interval_set.py) |
 | データ構造 | `MoguraMedian` | 数を追加しながら、中央値と各値から中央値までの距離の総和を求める。偶数個なら中央の小さい方 / 追加O(log n)、取得O(1) | [median.py](mogura/median.py) |
 | グラフ・木 | `mogura_bfs` | 重みのないグラフで、最寄りの始点から各頂点までの最小辺数と親を求める。複数始点可 / O(V+E) | [graph.py](mogura/graph.py) |
@@ -128,7 +129,7 @@ assert uf.size(0) == 2
 | 全探索・探索テンプレート | `mogura_beam_search` | ビームサーチで得点の高い完成解を探す。途中と完成時の評価を分けられ、重複除去や時間制限にも対応 | [heuristic.py](mogura/heuristic.py) |
 | 全探索・探索テンプレート | `MoguraInteractiveIO` | 対話問題で質問と最終回答を送信し、自動で `flush` する。手元のテストでは模擬応答に切り替えられる | [interactive.py](mogura/interactive.py) |
 
-詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全84箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
+詳細な引数・戻り値・計算量・前提は、各クラス/関数のdocstringに記載しています。AtCoder形式の「入力形式・入力例・出力例・読み込みコード」は1アルゴリズムにつき1箇所です。クラスはクラス直下に代表例を置き、各メソッドは操作の説明を記載しています。単独の関数はその関数直下に例を置いています。入力の頂点番号は主に1始まり、配列の添字・半開区間は0始まりと各例に明記しています。これは使用方法を示す例で、ライブラリ自体が標準入力を読むわけではありません。全85箇所の入力例を実際に読み込ませ、出力例との一致を自動検証します。
 
 ## 提出用に1ファイルへ展開
 

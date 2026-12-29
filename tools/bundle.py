@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("basic", "dsu", "fenwick", "segtree", "lazy_segtree", "graph", "lca", "number_theory", "string",
            "weighted_dsu", "graph_extra", "mst", "matching", "dp", "range_utils", "math_extra",
            "geometry", "angle_sort", "trie", "rolling_hash", "enumeration", "heuristic", "interactive",
-           "imos", "window", "prefix_count", "ordered_multiset", "interval_set",
+           "imos", "window", "prefix_count", "ordered_multiset", "ordered_set", "interval_set",
            "dp_patterns", "dfs_patterns", "median", "doubling", "sweep", "graph_patterns",
            "functional_graph", "heuristic_simple")
 DEPENDENCIES = {"mst": ("dsu",), "prefix_count": ("fenwick",),
-                "interval_set": ("ordered_multiset",)}
+                "interval_set": ("ordered_multiset",), "ordered_set": ("ordered_multiset",)}
 
 
 def mogura_bundle(modules, main_text="", repository="mogura20/mogura-atcoder-library", source_ref=None):

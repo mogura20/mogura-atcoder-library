@@ -60,7 +60,7 @@ assert uf.size(0) == 2
 | 基本・区間処理 | `mogura_interval_schedule` | 重ならない半開区間を最大個数選択 / O(n log n) | [sweep.py](mogura/sweep.py) |
 | データ構造 | `MoguraDSU` | Union-Find。併合成功判定unite、代表一覧roots、サイズ一覧group_sizes / [使い方](docs/usage.md#union-find) | [dsu.py](mogura/dsu.py) |
 | データ構造 | `MoguraWeightedDSU` | 差の制約と矛盾検出。diff(a,b)=p[b]-p[a] | [weighted_dsu.py](mogura/weighted_dsu.py) |
-| データ構造 | `MoguraFenwickTree` | 点加算・区間和・累積和境界 / O(log n) | [fenwick.py](mogura/fenwick.py) |
+| データ構造 | `MoguraFenwickTree` | （BIT：Binary Indexed Tree）一点加算・区間和・累積和の二分探索。区間和、転倒数、出現回数の管理、K番目の要素の取得。 / O(log n) | [fenwick.py](mogura/fenwick.py) |
 | データ構造 | `MoguraSegTree` | 一点更新・一点加算。modeで最小値・最大値・合計・最大公約数を選ぶ / [使い方](docs/segment_trees.md) | [segtree.py](mogura/segtree.py) |
 | データ構造 | `MoguraRangeSegTree` | 区間加算・区間代入。modeで和/最小値/最大値を選ぶ / [使い方](docs/segment_trees.md) | [lazy_segtree.py](mogura/lazy_segtree.py) |
 | データ構造 | `MoguraLazySegTree` | 任意の更新作用を指定する汎用版。基本用途はMoguraRangeSegTree | [lazy_segtree.py](mogura/lazy_segtree.py) |

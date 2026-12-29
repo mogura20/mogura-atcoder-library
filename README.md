@@ -47,7 +47,7 @@ assert uf.size(0) == 2
 | 基本・区間処理 | `mogura_prefix_sum` | 1次元累積和 / O(n) | [basic.py](mogura/basic.py) |
 | 基本・区間処理 | `mogura_bisect_int` | 整数二分探索。判定の単調性が必要 | [basic.py](mogura/basic.py) |
 | 基本・区間処理 | `MoguraPrefixSum2D` | 2次元累積和。長方形の和 / 前処理O(HW)、問合せO(1) | [range_utils.py](mogura/range_utils.py) |
-| 基本・区間処理 | `mogura_subarrays_sum_leq` | 非負配列のしゃくとり。区間数と最長長 / O(n) | [range_utils.py](mogura/range_utils.py) |
+| 基本・区間処理 | `mogura_subarrays_sum_leq` | 非負配列のしゃくとり。区間和がK以下となる連続部分配列の個数と最長の長さ / O(n) | [range_utils.py](mogura/range_utils.py) |
 | 基本・区間処理 | `mogura_true_runs` | 要素条件が真の連続区間一覧 / O(n) | [range_utils.py](mogura/range_utils.py) |
 | 基本・区間処理 | `MoguraImos` | オフライン区間加算 / add O(1)、復元O(n) | [imos.py](mogura/imos.py) |
 | 基本・区間処理 | `MoguraImos2D` | オフライン長方形加算 / add O(1)、復元O(HW) | [imos.py](mogura/imos.py) |

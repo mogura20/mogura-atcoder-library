@@ -1,4 +1,4 @@
-# Source: https://github.com/mogura20/mogura-atcoder-library/blob/main/mogura/ordered_set.py
+# Source: https://github.com/mogura20/mogura-atcoder-library/blob/0f36a05c7a32a709f79da3738e653dcbe254715a/mogura/ordered_set.py
 """mogura: 重複を除き、小さい順に管理する順序付き集合。"""
 
 from mogura.ordered_multiset import MoguraSortedMultiset
